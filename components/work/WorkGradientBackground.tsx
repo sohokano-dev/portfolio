@@ -125,8 +125,6 @@ export function WorkGradientBackground({
   visible = true,
 }: WorkGradientBackgroundProps) {
   const [isDesktopViewport, setIsDesktopViewport] = useState(false);
-  const isLightIndex = visible && !detailRoute;
-  const isLightAppearance = visible;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 768px)");
@@ -149,7 +147,6 @@ export function WorkGradientBackground({
       <div
         className={cn(
           styles.gradientStage,
-          isLightIndex && styles.gradientStageIndexLight,
           visible && styles.gradientStageVisible,
           detailRoute && styles.gradientStageDetail,
           detailRoute && styles.gradientStageDetailLayer,
@@ -182,8 +179,7 @@ export function WorkGradientBackground({
       >
         <Aurora
           colorStops={colorStops}
-          lightMode={isLightAppearance}
-          blend={isLightAppearance ? 0.72 : 0.5}
+          blend={0.5}
           amplitude={1.0}
           speed={animated ? 0.5 : 0}
           verticalStretch={isDesktopViewport ? 1.2 : 1.5}

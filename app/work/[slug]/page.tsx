@@ -46,11 +46,11 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const project = getWorkProjectBySlug(params.slug);
 
   return (
-    <div className={`${styles.root} ${styles.detailLight} relative min-h-screen overflow-x-clip`}>
+    <div className={`${styles.root} relative min-h-screen overflow-x-clip text-text-100`}>
       <WorkDetailBackground project={project} />
       <Link
         aria-label="Back"
-        className={`${styles.backLink} header-readable fixed left-5 top-[76px] z-[220] inline-flex items-center gap-2 leading-none md:top-16`}
+        className={`${styles.backLink} header-readable fixed left-5 top-[68px] z-[220] inline-flex items-center gap-2 leading-none md:top-14`}
         href="/"
       >
         <span

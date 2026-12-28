@@ -34,7 +34,7 @@ const chipClassName =
   "text-caption flex items-center gap-1 whitespace-nowrap px-3 py-2 uppercase tracking-[0.12em]";
 
 const cardTitleClassName =
-  "text-heading-card font-normal text-text-100 md:text-heading-card-pc";
+  "text-heading-sm font-normal text-text-100 md:text-heading-sm-pc";
 
 const cardClassName = "col-span-1 flex flex-col gap-3";
 
@@ -229,7 +229,6 @@ export function Work() {
     <div
       className={cn(
         styles.root,
-        styles.indexLight,
         !auroraAnimated && styles.motionOff,
         "relative min-h-screen overflow-x-hidden",
       )}
@@ -302,13 +301,16 @@ export function Work() {
                         src={project.img}
                       />
                     ) : null}
-                    <span className="absolute left-4 top-4 z-[1] rounded-full bg-gray-100/85 px-3 py-2 text-label tracking-[0.12em] text-bg-800 backdrop-blur-sm">
-                      {`Nº${Number(project.idx)} · ${project.year}`}
-                    </span>
                   </div>
 
                   <div className={cn(styles.info, "flex flex-col gap-2 px-1")}>
-                    <h3 className={cardTitleClassName} dangerouslySetInnerHTML={{ __html: project.en }} />
+                    <div className="flex flex-col gap-0.5">
+                      <div className="text-label flex items-center gap-3 uppercase tracking-[0.12em] text-text-70">
+                        <span className="relative inline-flex self-stretch items-center whitespace-nowrap pr-3 after:absolute after:right-0 after:top-[calc(50%_-_1px)] after:h-[calc(100%_-_4px)] after:w-px after:-translate-y-1/2 after:bg-current after:content-['']">{`Nº${Number(project.idx)} · ${project.year}`}</span>
+                        <span>{project.tags.join(" · ")}</span>
+                      </div>
+                      <h3 className={cardTitleClassName} dangerouslySetInnerHTML={{ __html: project.en }} />
+                    </div>
                     <div className="text-caption text-text-100">{project.jp}</div>
                   </div>
                 </>

@@ -450,12 +450,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       ) : null}
       {children}
       {!imageTransition && (!isWorkDetailRoute || detailBackgroundRevealComplete) ? (
-        <NoiseOverlay
-          className={cn(
-            "global-noise pointer-events-none fixed inset-0 z-[230]",
-            pathname === "/" && "global-noise-index-light",
-          )}
-        />
+        <NoiseOverlay className="global-noise pointer-events-none fixed inset-0 z-[230]" />
       ) : null}
     </WorkBackgroundContext.Provider>
   );

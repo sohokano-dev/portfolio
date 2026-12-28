@@ -1,16 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import GradualBlur from "./GradualBlur";
 import { useWorkBackground } from "./PageTransitionProvider";
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const { auroraAnimated, setAuroraAnimated } = useWorkBackground();
 
   return (
-    <header className={`site-header-safe-area fixed left-0 right-0 top-0 z-[220] flex w-full items-baseline justify-between overflow-visible px-5 pb-4${pathname === "/" || pathname.startsWith("/work/") ? " site-header-home-light" : ""}`}>
+    <header className="site-header-safe-area fixed left-0 right-0 top-0 z-[220] flex w-full items-baseline justify-between overflow-visible px-5 pb-4">
       <GradualBlur
         position="top"
         height="var(--site-header-blur-height)"
@@ -27,7 +25,7 @@ export function SiteHeader() {
         <Link className="header-readable text-heading-sm shrink-0 font-bold leading-none md:text-heading-sm-pc" href="/">
           soh okano
         </Link>
-        <div className="header-readable text-caption text-gray-600 leading-[1.5] uppercase tracking-[0.12em]">
+        <div className="header-readable text-caption leading-[1.5] uppercase tracking-[0.12em]">
           <span aria-hidden="true" className="hidden md:inline">
             {" · "}
           </span>

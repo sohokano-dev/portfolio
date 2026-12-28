@@ -26,76 +26,6 @@
   background: transparent;
 }
 
-.indexLight {
-  @apply text-bg-800;
-}
-
-.detailLight {
-  @apply text-bg-800;
-}
-
-.detailLight .backLink {
-  @apply text-bg-800;
-  text-shadow: none;
-}
-
-.detailLight .backIcon {
-  @apply text-bg-800;
-}
-
-.indexLight .info {
-  @apply text-bg-800;
-}
-
-.indexLight .info h3 {
-  @apply text-bg-800;
-}
-
-.indexLight .info :global(.text-text-70) {
-  @apply text-gray-600;
-}
-
-.indexLight .info > div:last-child {
-  @apply text-gray-600;
-}
-
-.indexLight .chip {
-  @apply text-gray-600;
-}
-
-.indexLight .chipActive {
-  color: #fff;
-}
-
-.indexLight .chip sup {
-  @apply text-gray-600;
-}
-
-.indexLight .chipActive sup {
-  @apply text-white/65;
-}
-
-.indexLight .chipIndicator {
-  @apply bg-bg-700;
-}
-
-.indexLight .footer {
-  @apply border-gray-300 text-gray-600;
-}
-
-.indexLight .footer :global(.text-text-70) {
-  @apply text-gray-600;
-}
-
-.gradientStageIndexLight .gradientStageSurface {
-  @apply bg-gray-100;
-}
-
-.gradientStageIndexLight .noiseOverlay {
-  mix-blend-mode: soft-light;
-  opacity: 0.25;
-}
-
 .backLink {
   -webkit-tap-highlight-color: transparent;
 }
@@ -341,7 +271,9 @@ html[data-work-detail-reveal="active"] .detailContent > h1 + p {
 }
 
 .gradientStageSurfaceDetail {
-  background: #f3f4f6;
+  background:
+    radial-gradient(ellipse at 50% 0%, oklch(0.14 0.02 260), transparent 54%),
+    #030712;
 }
 
 /*
@@ -481,7 +413,7 @@ html[data-work-detail-reveal="active"] .detailContent > h1 + p {
   width: 100%;
   height: 100%;
   mix-blend-mode: soft-light;
-  opacity: 0.25;
+  opacity: 0.15;
   transform-origin: center;
 }
 
@@ -691,10 +623,6 @@ html[data-work-detail-reveal="active"] .detailContent > h1 + p {
       0.99999 90%,
       1
     );
-  }
-
-  .indexLight .cell:hover .swatch {
-    box-shadow: 0 20px 44px -28px rgb(25 25 23 / 0.2);
   }
 }
 
